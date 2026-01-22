@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GILLI NATA KYC Verification</title>
+
+<style>
+:root {
+  --primary: #5b2dab;
+  --secondary: #f4f1ff;
+  --text-dark: #222;
+  --text-light: #666;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ece9ff, #f8f9ff);
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 25px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #47219a;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.checkbox input {
+  width: auto;
+  margin-right: 10px;
+}
+
+.success {
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.success-icon {
+  font-size: 50px;
+  color: #2ecc71;
+  margin-bottom: 10px;
+}
+
+.details {
+  margin-top: 25px;
+  background: var(--secondary);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.details div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.details span {
+  color: var(--text-light);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- FORM CARD -->
+  <div class="card" id="formCard">
+
+    <h1>Merchant KYC</h1>
+    <div class="subtitle">Complete verification to activate your account</div>
+
+    <form onsubmit="submitKYC(event)">
+      <label>Company Name</label>
+      <input id="company" required>
+
+      <label>Email Address</label>
+      <input type="email" id="email" required>
+
+      <label>Mobile Number</label>
+      <input id="phone" required>
+
+      <label>PAN Number</label>
+      <input id="pan" required>
+
+      <label>Business Type</label>
+      <select id="business" required>
+        <option value="">Select</option>
+        <option>Proprietorship</option>
+        <option>Partnership</option>
+        <option>Private Limited</option>
+        <option>Public Limited</option>
+      </select>
+
+      <label>City</label>
+      <input id="city" required>
+
+      <div class="checkbox">
+        <input type="checkbox" required>
+        <span>I confirm the information provided is accurate</span>
+      </div>
+
+      <button type="submit">Submit KYC</button>
+    </form>
+  </div>
+
+  <!-- SUCCESS CARD -->
+  <div class="card success" id="successCard" style="display:none;">
+
+    <div class="success-icon">✔</div>
+    <h1>KYC Submitted</h1>
+    <div class="subtitle">Your details have been successfully recorded</div>
+
+    <div class="details">
+      <div><strong>Company</strong><span id="s_company"></span></div>
+      <div><strong>Email</strong><span id="s_email"></span></div>
+      <div><strong>Phone</strong><span id="s_phone"></span></div>
+      <div><strong>PAN</strong><span id="s_pan"></span></div>
+      <div><strong>Business</strong><span id="s_business"></span></div>
+      <div><strong>City</strong><span id="s_city"></span></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function submitKYC(e) {
+  e.preventDefault();
+
+  // Read values
+  document.getElementById("s_company").innerText = company.value;
+  document.getElementById("s_email").innerText = email.value;
+  document.getElementById("s_phone").innerText = phone.value;
+  document.getElementById("s_pan").innerText = pan.value;
+  document.getElementById("s_business").innerText = business.value;
+  document.getElementById("s_city").innerText = city.value;
+
+  // Switch view
+  document.getElementById("formCard").style.display = "none";
+  document.getElementById("successCard").style.display = "block";
+}
+</script>
+</body>
+</html>
